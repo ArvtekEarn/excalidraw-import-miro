@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Excalidraw Import for Miro: editable shapes, connectors and frames</title>
+  <meta name="description" content="Bring .excalidraw and Obsidian .excalidraw.md drawings into Miro as editable shapes, connectors and frames, not a flat picture. Free up to 150 elements. Your file never leaves your browser.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%236965db'/%3E%3Cpath d='M5 7h6v5H5z' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3Cpath d='M13 14h6v4h-6z' fill='%23fff'/%3E%3C/svg%3E">
+  <!-- GoatCounter: replace GOATCOUNTER_CODE once the account exists (no cookies). -->
+  <script data-goatcounter="https://GOATCOUNTER_CODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <style>
+    :root { --ink: #1a1a2e; --muted: #5c5c70; --brand: #6965db; --miro: #4262ff; --line: #e3e3ea; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: #fff; }
+    main { max-width: 980px; margin: 0 auto; padding: 0 20px 48px; }
+    header { padding: 48px 0 24px; text-align: center; }
+    h1 { font-size: clamp(28px, 4.5vw, 42px); line-height: 1.15; margin: 0 0 14px; }
+    h2 { font-size: 24px; margin: 48px 0 12px; }
+    h3 { font-size: 17px; margin: 22px 0 4px; }
+    .lead { font-size: 18px; color: var(--muted); max-width: 680px; margin: 0 auto 22px; }
+    .cta { display: inline-block; background: var(--miro); color: #fff; text-decoration: none; font-weight: 600; padding: 13px 26px; border-radius: 10px; font-size: 17px; }
+    .cta:hover { background: #3048d9; }
+    .note { color: var(--muted); font-size: 14px; margin-top: 10px; min-height: 1.4em; }
+    .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+    .ba figure { margin: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fafafa; }
+    .ba img { display: block; width: 100%; height: auto; }
+    .ba figcaption { padding: 8px 12px; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); background: #fff; }
+    .ba b { color: var(--ink); }
+    @media (max-width: 700px) { .ba { grid-template-columns: 1fr; } }
+    #drop { border: 2px dashed #b9b9c9; border-radius: 12px; padding: 30px 16px; text-align: center; cursor: pointer; background: #fcfcff; }
+    #drop.over { border-color: var(--brand); background: #f3f2ff; }
+    #drop:focus { outline: 3px solid #c9c7f5; }
+    .small { font-size: 14px; color: var(--muted); }
+    #report { margin-top: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 12px 0; }
+    .stat { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+    .stat b { display: block; font-size: 24px; }
+    .stat span { font-size: 13px; color: var(--muted); }
+    .ok { color: #2b8a3e; } .warn { color: #a65e00; } .err { color: #c92a2a; }
+    #previewImg { display: block; max-width: 100%; max-height: 520px; margin: 12px auto 0; border: 1px solid var(--line); border-radius: 10px; }
+    .list { padding-left: 20px; } .list li { margin: 4px 0; }
+    footer { border-top: 1px solid var(--line); margin-top: 56px; padding-top: 18px; font-size: 14px; color: var(--muted); }
+    a { color: var(--miro); }
+    button.link { background: none; border: 0; padding: 0; font: inherit; color: var(--miro); text-decoration: underline; cursor: pointer; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Your Excalidraw diagrams in Miro,<br>as real Miro shapes</h1>
+    <p class="lead">Import a <b>.excalidraw</b> file or an Obsidian <b>.excalidraw.md</b> note and get <b>editable shapes, connectors and frames</b> on your board, not a flat picture. Arrows stay attached, text stays text.</p>
+    <a class="cta" id="install" href="#install-soon">Add to Miro</a>
+    <p class="note" id="installNote">Free up to 150 elements per import. Your file never leaves your browser.</p>
+  </header>
+
+  <section class="ba" aria-label="Before and after">
+    <figure>
+      <img src="img/sample-excalidraw.svg" alt="A checkout-flow diagram in Excalidraw: a frame with boxes, an ellipse, a diamond and labelled arrows" width="908" height="492">
+      <figcaption><b>Before:</b> the drawing in Excalidraw (<a href="demo.excalidraw" download>demo file</a>)</figcaption>
+    </figure>
+    <figure>
+      <img src="img/sample-miro.svg" alt="The same diagram as Miro items: a frame, shapes with text, labelled connectors" width="908" height="516">
+      <figcaption><b>After:</b> Miro frame, shapes, text and connectors you can edit</figcaption>
+    </figure>
+  </section>
+
+  <h2 id="try">Try your file here first</h2>
+  <p>Drop a drawing to see what the importer would make of it. This page reads it in your browser; nothing is uploaded.</p>
+  <div id="drop" tabindex="0" role="button" aria-label="Choose an Excalidraw file">
+    Drop a <b>.excalidraw</b>, <b>.excalidraw.md</b> or <b>.excalidrawlib</b> file here<br>
+    <span class="small">or click to choose one &middot; no file? <button class="link" id="trySample" type="button">use the demo</button></span>
+  </div>
+  <input id="file" type="file" accept=".excalidraw,.json,.md,.excalidrawlib" hidden>
+  <div id="report" aria-live="polite"></div>
+
+  <h2>What comes across</h2>
+  <ul class="list">
+    <li><b>Rectangles, ellipses, diamonds</b> → Miro shapes, with their text inside, colours, dashes and rotation.</li>
+    <li><b>Arrows</b> → Miro connectors: arrowheads, dashes and labels kept; ends bound to shapes stay attached when you move them. Elbow arrows become elbowed connectors.</li>
+    <li><b>Frames</b> → Miro frames with their content; <b>groups</b> → groups; <b>text</b> → text; <b>images</b> → images; <b>links</b> → item links.</li>
+    <li>The hand-drawn font becomes Miro's Caveat (or Arial if you prefer).</li>
+    <li><b>Freehand strokes and free-form lines</b> come in as pictures, because Miro connectors can't follow a free path.</li>
+  </ul>
+
+  <h2>Questions</h2>
+  <h3>Is my drawing uploaded anywhere?</h3>
+  <p>No. The app runs in your browser inside Miro and reads the file locally; the only place the drawing goes is your Miro board. There is no server. See the <a href="privacy.html">privacy page</a>.</p>
+  <h3>Is it free?</h3>
+  <p>Yes, for drawings up to 150 elements per import, which covers most diagrams. A Pro version for any size ($9, one-time) is coming.</p>
+  <h3>Which files work?</h3>
+  <p>Files saved from excalidraw.com or the VS Code extension (<code>.excalidraw</code>, <code>.json</code>), Obsidian Excalidraw notes (<code>.excalidraw.md</code>, compressed or not) and libraries (<code>.excalidrawlib</code>). The format is public: <a href="https://docs.excalidraw.com/docs/codebase/json-schema" rel="noopener">Excalidraw JSON schema</a>.</p>
+  <h3>What doesn't come across?</h3>
+  <p>Excalidraw's sketchy stroke style (Miro draws clean lines) and the exact path of curved multi-point arrows between shapes (Miro picks its own curve). The preview above lists anything that needs attention.</p>
+  <h3>Does it work with Miro's free plan?</h3>
+  <p>Yes. Any Miro user can add the app to a board they can edit.</p>
+
+  <footer>
+    Not affiliated with Excalidraw or Miro. Excalidraw and Miro are trademarks of their owners, used here only to describe what the app reads and writes.
+    &middot; <a href="privacy.html">Privacy</a>
+  </footer>
+</main>
+<script type="module" src="./src/landing.js"></script>
+</body>
+</html>
