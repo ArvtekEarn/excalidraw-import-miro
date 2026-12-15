@@ -13,11 +13,11 @@
 <body>
 <main>
   <h1>Privacy</h1>
-  <p class="muted">Excalidraw Import for Miro &middot; last updated 14 December 2026</p>
+  <p class="muted">Excalidraw Import for Miro &middot; last updated 15 December 2026</p>
 
   <h2>In short</h2>
-  <p>The app collects no personal data. Your drawing is read in your browser and written to your Miro board; it is not
-  sent to us or to anyone else.</p>
+  <p>The app collects no personal data and sets no cookies. Your drawing is read in your browser and written to your Miro
+  board; it is not sent to us or to anyone else. We only keep five anonymous totals (see "What we count").</p>
 
   <h2>What the app does with your file</h2>
   <p>When you choose or drop a file, the app reads it with your browser, works out the Miro items, and creates them on
@@ -37,9 +37,25 @@
   sends the licence key you paste to Gumroad's licence API and keeps the key in your browser's local storage. Nothing
   else is sent.</p>
 
+  <h2>What we count</h2>
+  <p>To know whether the app is used, the landing page and the panel add one to an anonymous public total on
+  <a href="https://jasoncameron.dev/abacus/" rel="noopener">Abacus</a> (abacus.jasoncameron.dev), a free counting
+  service, when one of these happens:</p>
+  <ul>
+    <li><b>landing_visit</b>: the landing page is opened;</li>
+    <li><b>install_click</b>: someone clicks "Add to Miro";</li>
+    <li><b>panel_open</b>: the app's panel is opened inside Miro;</li>
+    <li><b>import_done</b>: an import onto the board finishes;</li>
+    <li><b>import_over_limit</b>: a chosen drawing has more than the free 150 elements.</li>
+  </ul>
+  <p>Each one is a single request whose address contains only the event name above. It carries no file content, file
+  name, board, Miro user, identifier or cookie, and no referrer. We see totals only, never who or which board. Abacus,
+  like any web server, receives the request's IP address to answer it; we do not receive it. If the request is blocked,
+  the app works the same. We count even with "Do Not Track" set, because nothing that identifies or follows you is sent.</p>
+
   <h2>This website</h2>
-  <p>The landing page may count visits with GoatCounter, which uses no cookies and stores no personal data. The panel
-  inside Miro has no analytics. The file preview on the landing page also runs only in your browser.</p>
+  <p>The site is static files on GitHub Pages (GitHub's privacy statement applies to its server logs). There is no other
+  analytics. The file preview on the landing page runs only in your browser.</p>
 
   <h2>Contact</h2>
   <p>Questions: open an issue on the project page or write to the address given in the Miro app listing.</p>

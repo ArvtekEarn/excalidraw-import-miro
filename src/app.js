@@ -3,6 +3,7 @@ import { parseScene, summarize, SceneError } from './excalidraw.js';
 import { planImport, countable } from './plan.js';
 import { buildOnBoard } from './miro-build.js';
 import { CONFIG } from './config.js';
+import { count } from './counter.js';
 import { proAvailable, activate, checkSaved, elementLimit } from './licence.js';
 
 const $ = (id) => document.getElementById(id);
@@ -24,6 +25,7 @@ async function load(file) {
     const parts = Object.entries(s.byType).map(([k, v]) => `<li>${v} ${LABELS[k] || k}</li>`).join('');
     let msg = `<p><b>${file.name}</b>: ${n} elements${scene.source === 'obsidian' ? ' (Obsidian)' : ''}</p><ul id="summary">${parts}</ul>`;
     if (n > limit) {
+      count('import_over_limit');
       msg += `<p class="warn">The free version imports drawings up to ${limit} elements.${proAvailable(CONFIG) ? ' Pro imports any size.' : ''}</p>`;
       $('go').disabled = true;
     } else {
@@ -45,6 +47,7 @@ async function run() {
   const plan = planImport(scene, { origin: { x: vp.x + vp.width / 2, y: vp.y + vp.height / 2 }, keepHandFont: $('hand').checked });
   const r = await buildOnBoard(miro.board, plan, { onProgress: (d, t) => { bar.firstElementChild.style.width = `${Math.round((d / t) * 100)}%`; } });
   bar.style.display = 'none';
+  count('import_done');
   const notes = plan.warnings.map((w) => `<li>${w}</li>`).join('');
   const fails = r.failures.length ? `<p class="warn">${r.failures.length} item(s) could not be created.</p>` : '';
   show($('result'), `<p class="ok">Done: ${r.created} items on the board.</p>${fails}${notes ? `<ul class="muted">${notes}</ul>` : ''}`);
@@ -73,3 +76,4 @@ function wire() {
 }
 
 wire();
+count('panel_open');

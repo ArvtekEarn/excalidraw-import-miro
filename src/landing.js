@@ -1,6 +1,7 @@
 // Landing page (index.html): install button + in-browser preview of a dropped file. No Miro SDK here.
 import { previewReport, planSvg, svgDataUrl } from './preview.js';
 import { INSTALL_URL } from './config.js';
+import { count } from './counter.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -39,6 +40,7 @@ function wire() {
   const btn = $('install');
   btn.href = st.href;
   if (!st.ready) btn.addEventListener('click', (e) => { e.preventDefault(); $('installNote').textContent = st.note; });
+  else btn.addEventListener('click', () => count('install_click'));
   const drop = $('drop'), input = $('file');
   drop.addEventListener('click', (e) => { if (e.target.id !== 'trySample') input.click(); });
   drop.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); } });
@@ -49,4 +51,4 @@ function wire() {
   $('trySample').addEventListener('click', async () => show(await (await fetch('demo.excalidraw')).text(), 'demo.excalidraw'));
 }
 
-if (typeof document !== 'undefined') wire();
+if (typeof document !== 'undefined') { wire(); count('landing_visit'); }
